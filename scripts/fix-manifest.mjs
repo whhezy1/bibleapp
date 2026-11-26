@@ -8,7 +8,7 @@ const manifest = {
   scope: '/',
   display: 'standalone',
   orientation: 'portrait',
-  background_color: '#FFF8F0',
+  background_color: '#000000',
   theme_color: '#f97316',
   icons: [
     { src: '/icons/icon-48.webp', type: 'image/webp', sizes: '48x48', purpose: 'any' },

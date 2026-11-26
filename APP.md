@@ -12,7 +12,7 @@
 
 **Study tools:** Joined inline verses with per-verse bookmark, highlight, label, note, and share actions; bookmark collections; full-text search with recent searches; cross-references and original-language word notes in Scholar mode; spaced-repetition memory cards; tagged/pinnable notes with Markdown export; streak calendar, daily-goal ring, and reading history.
 
-**Native extras:** Portrait-only layout, theme-aware status bar, native share sheet, light haptics on verse actions, daily verse reminders via local notifications, hardware back handling on Android (close overlays first, then exit), and native document export for note backups.
+**Native extras:** Portrait-only layout, theme-aware status bar, native share sheet, light haptics on verse actions, daily verse reminders via local notifications, hardware back handling on Android (close overlays first, then exit), and native document export for note backups. A black/white/orange `BrandMark` sits beside the `SELAH` wordmark in the top-right header, and a matching startup splash appears on web and native before Today loads.
 
 **Platform extras:** Installable PWA with an offline service worker, read-aloud via the Web Speech API, seasonal reading-plan calendar, and desktop keyboard shortcuts (`/` search, `T` theme, `B` bookmark, `N` note, `←/→` chapters, `?` help).
 

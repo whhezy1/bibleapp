@@ -11,7 +11,7 @@
     "mobile:sync": "cap sync",
     "mobile:android": "npm run build && cap sync android",
     "mobile:ios": "npm run build && cap sync ios",
-    "assets": "node scripts/generate-assets.mjs && capacitor-assets generate --iconBackgroundColor \"#FFF8F0\" --splashBackgroundColor \"#FFF8F0\" && node scripts/fix-manifest.mjs"
+    "assets": "node scripts/generate-assets.mjs && capacitor-assets generate --iconBackgroundColor \"#000000\" --splashBackgroundColor \"#000000\" && node scripts/fix-manifest.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

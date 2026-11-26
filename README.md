@@ -25,6 +25,7 @@ On Windows, use `npm.cmd` instead of `npm` in PowerShell.
 - Full-text verse search, Scholar mode notes, memory flashcards, and tagged Markdown note export.
 - Local-only progress with JSON backup/restore; optional opt-in Supabase sync.
 - Native daily reminders, haptics, status bar theming, and Android back-button handling.
+- Black/white/orange brand mark in the header and a branded startup splash on web and native.
 
 ## Mobile builds
 

@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import BrandMark from './components/BrandMark.jsx'
+import StartupSplash from './components/StartupSplash.jsx'
 import { Btn, Icon, Modal } from './components/ui.jsx'
 import { getStory, plans } from './lib/data.js'
 import { applyStatusBar, exitApp, listenForBackButton } from './lib/native.js'
@@ -55,6 +57,8 @@ export default function App() {
   const [overlay, setOverlay] = useState(null)
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [selectedVerseRef, setSelectedVerseRef] = useState('')
+  const [booting, setBooting] = useState(true)
+  const finishBoot = useCallback(() => setBooting(false), [])
   const { state, cycleTheme, toggleBookmark, recordHistory } = useApp()
 
   const openOverlay = useCallback((next) => {
@@ -145,6 +149,7 @@ export default function App() {
     <div className="flex min-h-[100dvh] w-full items-center justify-center bg-surface text-ink md:p-6">
       <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-bg text-ink md:h-[min(852px,calc(100dvh-48px))] md:w-[393px] md:rounded-[54px] md:border-[10px] md:border-[#0b0b0b] md:shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
         <div className="pointer-events-none absolute left-1/2 top-2.5 z-[60] hidden h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#080808] md:block" />
+        {booting ? <StartupSplash onDone={finishBoot} /> : null}
         <div className="hidden h-11 shrink-0 items-center justify-between px-7 pt-1 text-[11px] font-semibold text-ink md:flex">
           <span className="tabular-nums">9:41</span>
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -165,10 +170,6 @@ export default function App() {
           </div>
         </div>
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
-          <div className="min-w-0">
-            <p className="text-[15px] font-black leading-none tracking-[0.24em]">SELAH</p>
-            <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted">Bible · Stories · Study</p>
-          </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -190,6 +191,13 @@ export default function App() {
             >
               <Icon name={state.theme === 'black' ? 'sun' : 'moon'} size={17} />
             </button>
+          </div>
+          <div className="flex min-w-0 items-center justify-end gap-2 text-right">
+            <BrandMark className="h-8 w-8 shrink-0" />
+            <div className="min-w-0">
+              <p className="text-[15px] font-black leading-none tracking-[0.24em]">SELAH</p>
+              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted">Bible · Stories · Study</p>
+            </div>
           </div>
         </header>
 
