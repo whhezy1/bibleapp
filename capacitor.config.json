@@ -1,0 +1,23 @@
+{
+  "appId": "com.selah.bible",
+  "appName": "Selah",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#FFF8F0",
+      "showSpinner": false
+    },
+    "ScreenOrientation": {
+      "orientation": "portrait"
+    },
+    "LocalNotifications": {
+      "iconColor": "#f97316"
+    }
+  }
+}

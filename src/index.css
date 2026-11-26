@@ -1,0 +1,156 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/Lora.ttf') format('truetype');
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='orange'] {
+  --bg: #fff8f0;
+  --ink: #3b1e0b;
+  --surface: #ffe9d2;
+  --soft: #fff2e4;
+  --line: #e8c7a3;
+  --muted: #966845;
+  --accent: #f97316;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme='black'] {
+  --bg: #000000;
+  --ink: #fff4e8;
+  --surface: #140d08;
+  --soft: #0b0705;
+  --line: #352318;
+  --muted: #a98b75;
+  --accent: #f97316;
+  --accent-ink: #ffffff;
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.verse-highlight {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.accent-soft {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.ring-progress {
+  stroke: var(--accent);
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .hairline {
+    @apply border border-line;
+  }
+
+  .pressable {
+    @apply transition-transform active:scale-[0.98];
+  }
+
+  .serif-text {
+    @apply font-serif leading-[1.75];
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: rise 220ms ease-out both;
+}
+
+@keyframes flip-in {
+  from {
+    transform: rotateY(80deg);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-flip {
+  animation: flip-in 320ms ease-out both;
+}

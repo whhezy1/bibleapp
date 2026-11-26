@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+.swp
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# ShipStudio metadata
+.shipstudio/
