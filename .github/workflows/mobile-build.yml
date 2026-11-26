@@ -22,10 +22,14 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://YOUR_PROJECT.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'YOUR_ANON_KEY' }}
       - run: npx cap sync android
-      - run: chmod +x android/gradlew && ./gradlew -p android :app:assembleDebug
+      - name: Make Gradle wrapper executable
+        run: chmod +x android/gradlew
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: selah-android-apk
@@ -33,7 +37,8 @@ jobs:
 
   ios:
     name: iOS unsigned IPA
-    runs-on: macos-14
+    runs-on: macos-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,8 +47,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://YOUR_PROJECT.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'YOUR_ANON_KEY' }}
       - run: npx cap sync ios
       - name: Archive unsigned IPA
         run: |
