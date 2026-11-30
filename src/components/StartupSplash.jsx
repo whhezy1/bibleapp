@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import BrandMark from './BrandMark.jsx'
 
-export default function StartupSplash({ onDone, duration = 1000 }) {
+export default function StartupSplash({ onDone, duration = 2600 }) {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {

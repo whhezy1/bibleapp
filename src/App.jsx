@@ -146,10 +146,10 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] w-full items-center justify-center bg-surface text-ink md:p-6">
-      <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-bg text-ink md:h-[min(852px,calc(100dvh-48px))] md:w-[393px] md:rounded-[54px] md:border-[10px] md:border-[#0b0b0b] md:shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
+    <div className="app-viewport flex w-full items-center justify-center overflow-hidden bg-surface text-ink md:p-6">
+      <div className="app-shell relative flex w-full flex-col overflow-hidden bg-bg text-ink md:h-[min(852px,calc(100dvh-48px))] md:w-[393px] md:rounded-[54px] md:border-[10px] md:border-[#0b0b0b] md:shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
         <div className="pointer-events-none absolute left-1/2 top-2.5 z-[60] hidden h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#080808] md:block" />
-        {booting ? <StartupSplash onDone={finishBoot} /> : null}
+        {booting ? <StartupSplash onDone={finishBoot} duration={2600} /> : null}
         <div className="hidden h-11 shrink-0 items-center justify-between px-7 pt-1 text-[11px] font-semibold text-ink md:flex">
           <span className="tabular-nums">9:41</span>
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -169,17 +169,17 @@ export default function App() {
             </span>
           </div>
         </div>
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
-          <div className="flex items-center gap-2">
+        <header className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] max-[360px]:gap-1.5 max-[360px]:px-2">
+          <div className="flex shrink-0 items-center gap-2 max-[360px]:gap-1.5">
             <button
               type="button"
               onClick={() => openOverlay({ type: 'search' })}
               aria-label="Search Scripture"
-              className="pressable flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-ink"
+              className="pressable flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-ink max-[360px]:h-8 max-[360px]:w-8"
             >
               <Icon name="search" size={17} />
             </button>
-            <div className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[11px] font-bold">
+            <div className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[11px] font-bold max-[360px]:px-2 max-[360px]:py-1">
               <Icon name="flame" size={13} />
               <span className="tabular-nums">{state.streak}</span>
             </div>
@@ -187,16 +187,16 @@ export default function App() {
               type="button"
               onClick={cycleTheme}
               aria-label={`Switch theme (current: ${THEME_LABELS[state.theme] || 'Orange'})`}
-              className="pressable flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-ink"
+              className="pressable flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-ink max-[360px]:h-8 max-[360px]:w-8"
             >
               <Icon name={state.theme === 'black' ? 'sun' : 'moon'} size={17} />
             </button>
           </div>
           <div className="flex min-w-0 items-center justify-end gap-2 text-right">
-            <BrandMark className="h-8 w-8 shrink-0" />
+            <BrandMark className="h-8 w-8 shrink-0 max-[360px]:h-7 max-[360px]:w-7" />
             <div className="min-w-0">
-              <p className="text-[15px] font-black leading-none tracking-[0.24em]">SELAH</p>
-              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted">Bible · Stories · Study</p>
+              <p className="truncate text-[15px] font-black leading-none tracking-[0.24em] max-[360px]:text-[13px] max-[360px]:tracking-[0.16em]">SELAH</p>
+              <p className="mt-1 truncate text-[9px] font-semibold uppercase tracking-[0.16em] text-muted max-[360px]:hidden">Bible · Stories · Study</p>
             </div>
           </div>
         </header>
