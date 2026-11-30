@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "verify:bible": "node scripts/verify-bible.mjs",
     "preview": "vite preview --host",
     "mobile:add": "cap add android && cap add ios",
     "mobile:sync": "cap sync",
